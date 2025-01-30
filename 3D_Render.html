@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>3D Motion Data Visualization</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <h1>3D Real-Time Motion Data</h1>
+  <div id="angles" class="data-box">Yaw: 0, Pitch: 0, Roll: 0</div>
+  <div id="accelerations" class="data-box">AccelX: 0, AccelY: 0, AccelZ: 0</div>
+  <div id="scene-container"></div>
+
+  <!-- Import Three.js -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/0.153.0/three.min.js"></script>
+
+  <script>
+    const ws = new WebSocket('ws://10.0.0.208:81'); // Replace with your microcontroller's IP.
+
+    const anglesDiv = document.getElementById('angles');
+    const accelerationsDiv = document.getElementById('accelerations');
+
+    // Three.js scene setup
+    const scene = new THREE.Scene();
+    const camera = new THREE.PerspectiveCamera(75, 400 / 400, 0.1, 1000);
+    const renderer = new THREE.WebGLRenderer();
+    renderer.setSize(400, 400);
+    document.getElementById('scene-container').appendChild(renderer.domElement);
+
+    // Add a cube to the scene
+    const geometry = new THREE.BoxGeometry();
+    const material = new THREE.MeshBasicMaterial({ color: 0x007bff, wireframe: true });
+    const cube = new THREE.Mesh(geometry, material);
+    scene.add(cube);
+
+    // Set camera position
+    camera.position.z = 3;
+
+    let yaw = 0, pitch = 0, roll = 0;
+
+    // WebSocket events
+    ws.onopen = () => {
+      console.log('Connected to WebSocket');
+    };
+
+    ws.onmessage = (event) => {
+      const [y, p, r, ax, ay, az] = event.data.split(',').map(parseFloat);
+      yaw = y; pitch = p; roll = r; accelX = ax; accelY = ay; accelZ = az;
+
+      anglesDiv.textContent = `Yaw: ${yaw.toFixed(2)}, Pitch: ${pitch.toFixed(2)}, Roll: ${roll.toFixed(2)}`;
+      accelerationsDiv.textContent = `AccelX: ${accelX.toFixed(2)}, AccelY: ${accelY.toFixed(2)}, AccelZ: ${accelZ.toFixed(2)}`;
+    };
+
+    ws.onclose = () => {
+      console.log('WebSocket closed');
+    };
+
+    // Animation loop
+    function animate() {
+      requestAnimationFrame(animate);
+
+      // Apply rotation based on Yaw, Pitch, and Roll
+      cube.rotation.x = pitch * (Math.PI / 180);
+      cube.rotation.y = yaw * (Math.PI / 180);
+      cube.rotation.z = roll * (Math.PI / 180);
+
+      renderer.render(scene, camera);
+    }
+
+    animate();
+  </script>
+</body>
+</html>

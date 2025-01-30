@@ -1,0 +1,45 @@
+/* General Styles */
+body {
+    font-family: 'Arial', sans-serif;
+    text-align: center;
+    background-color: #f4f4f4;
+    margin: 0;
+    padding: 20px;
+  }
+  
+  /* Title */
+  h1 {
+    font-size: 26px;
+    color: #333;
+    margin-bottom: 10px;
+  }
+  
+  /* Data Display */
+  .data-box {
+    background: #fff;
+    padding: 15px;
+    border-radius: 8px;
+    box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.1);
+    font-size: 18px;
+    width: 400px;
+    text-align: center;
+    margin: 8px auto;
+  }
+  
+  /* 3D Scene Container */
+  #scene-container {
+    width: 400px;
+    height: 400px;
+    margin: auto;
+    background: #ddd;
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+    overflow: hidden;
+  }
+  
+  /* Canvas */
+  canvas {
+    display: block;
+    margin: 0 auto;
+  }
+  
